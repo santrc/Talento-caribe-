@@ -1,0 +1,227 @@
+// ========================================
+// 
+SISTEMA DE INSCRIPCIONES
+// JAVASCRIPT
+// ========================================
+
+class Curso {
+    constructor(id, nombre, instructor, cupos) {
+        this.id = id;
+        this.nombre = nombre;
+        this.instructor = instructor;
+        this.cupos = cupos;
+        this.inscritos = [];
+    }
+
+    inscribir(estudiante) {
+        if (this.inscritos.length >= this.cupos) {
+            console.log("❌ No hay cupos disponibles.");
+            return;
+        }
+
+        const existe = this.inscritos.find(
+            e => e.correo === estudiante.correo
+        );
+
+        if (existe) {
+            console.log("⚠️ El estudiante ya está inscrito.");
+            return;
+        }
+
+        this.inscritos.push(estudiante);
+
+        console.log(
+            `✅ ${estudiante.nombre} se inscribió en ${this.nombre}`
+        );
+    }
+
+    mostrarInscritos() {
+        console.log(`\n===== ${this.nombre} =====`);
+
+        if (this.inscritos.length === 0) {
+            console.log("No hay estudiantes inscritos.");
+            return;
+        }
+
+        this.inscritos.forEach((estudiante, i) => {
+            console.log(
+                `${i + 1}. ${estudiante.nombre} - ${estudiante.correo}`
+            );
+        });
+    }
+}
+
+class Estudiante {
+    constructor(nombre, correo) {
+        this.nombre = nombre;
+        this.correo = correo;
+    }
+}
+
+const cursos = [
+
+    new Curso(
+        1,
+        "JavaScript Profesional",
+        "Carlos Gómez",
+        30
+    ),
+
+    new Curso(
+        2,
+        "Python para Principiantes",
+        "Laura Díaz",
+        25
+    ),
+
+    new Curso(
+        3,
+        "Desarrollo Web Full Stack",
+        "Miguel Torres",
+        20
+    ),
+
+    new Curso(
+        4,
+        "Bases de Datos SQL",
+        "Ana Martínez",
+        25
+    ),
+
+    new Curso(
+        5,
+        "Ciberseguridad",
+        "Luis Pérez",
+        15
+    )
+
+];
+
+// ========================================
+// FUNCIONES
+// ========================================
+
+function mostrarCursos() {
+
+    console.log("\n===== CURSOS DISPONIBLES =====");
+
+    cursos.forEach(curso => {
+
+        console.log(`
+ID: ${curso.id}
+Curso: ${curso.nombre}
+Instructor: ${curso.instructor}
+Cupos: ${curso.cupos}
+Inscritos: ${curso.inscritos.length}
+----------------------------`);
+
+    });
+
+}
+
+function inscribir(nombre, correo, idCurso) {
+
+    const curso = cursos.find(c => c.id === idCurso);
+
+    if (!curso) {
+
+        console.log("Curso no encontrado.");
+
+        return;
+
+    }
+
+    const estudiante = new Estudiante(nombre, correo);
+
+    curso.inscribir(estudiante);
+
+}
+
+function buscarEstudiante(correo) {
+
+    let encontrado = false;
+
+    cursos.forEach(curso => {
+
+        curso.inscritos.forEach(estudiante => {
+
+            if (estudiante.correo === correo) {
+
+                console.log(`
+Estudiante: ${estudiante.nombre}
+Correo: ${estudiante.correo}
+Curso: ${curso.nombre}
+Instructor: ${curso.instructor}
+`);
+
+                encontrado = true;
+
+            }
+
+        });
+
+    });
+
+    if (!encontrado) {
+
+        console.log("No existe ese estudiante.");
+
+    }
+
+}
+
+function cancelarInscripcion(correo) {
+
+    cursos.forEach(curso => {
+
+        const indice = curso.inscritos.findIndex(
+            e => e.correo === correo
+        );
+
+        if (indice !== -1) {
+
+            console.log(
+                `❌ ${curso.inscritos[indice].nombre} fue retirado de ${curso.nombre}`
+            );
+
+            curso.inscritos.splice(indice, 1);
+
+        }
+
+    });
+
+}
+
+// ========================================
+// PRUEBAS DEL SISTEMA
+// ========================================
+
+mostrarCursos();
+
+inscribir(
+    "José Rodríguez",
+    "jose@gmail.com",
+    1
+);
+
+inscribir(
+    "María López",
+    "maria@gmail.com",
+    3
+);
+
+inscribir(
+    "Pedro Díaz",
+    "pedro@gmail.com",
+    2
+);
+
+buscarEstudiante("maria@gmail.com");
+
+cursos[0].mostrarInscritos();
+cursos[1].mostrarInscritos();
+cursos[2].mostrarInscritos();
+
+cancelarInscripcion("maria@gmail.com");
+
+cursos[2].mostrarInscritos();
